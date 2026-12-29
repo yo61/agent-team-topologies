@@ -49,7 +49,7 @@ fi
 missing=()
 for section in "${REQUIRED_SECTIONS[@]}"; do
   # Case-insensitive check for section headers (## Section, **Section**, Section:)
-  if ! echo "$message" | grep -iqE "(^##\s*${section}|^\*\*${section}\*\*|^${section}\s*:)"; then
+  if ! grep -iqE "(^##\s*${section}|^\*\*${section}\*\*|^${section}\s*:)" <<< "$message"; then
     missing+=("$section")
   fi
 done
