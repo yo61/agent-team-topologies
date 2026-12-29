@@ -11,10 +11,16 @@ repos:
       - id: check-case-conflict
       - id: mixed-line-ending
 
-  - repo: https://github.com/jdx/jactionlint
-    rev: 78d575f30adb2ba976bff105df28d1c152f2b14e  # frozen: v2.7.1
+  # arbitre publishes no hooks of its own; prek installs this PyPI pin.
+  - repo: local
     hooks:
-      - id: jactionlint
+      - id: arbitre
+        name: Lint GitHub Actions files
+        entry: arbitre
+        language: python
+        additional_dependencies: [arbitre==3.1.0]
+        types: [yaml]
+        files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda  # frozen: v0.12.0.1
