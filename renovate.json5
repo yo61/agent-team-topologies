@@ -3,13 +3,13 @@
 
   // Two bots update this repository, each owning different pins. Dependabot keeps the
   // pre-commit hooks and the workflows' action SHAs (.github/dependabot.yaml). Renovate owns
-  // the runner image, the annotated *_VERSION values in the workflows, the commitlint hook's
-  // config package, and _config.yml's theme tag and mermaid version. enabledManagers keeps it
+  // the runner image, the tools in mise.toml and mise.lock, the annotated *_VERSION values in
+  // the workflows, the commitlint hook's config package, and _config.yml's theme tag and mermaid version. enabledManagers keeps it
   // off everything Dependabot owns; github-actions runs only for runner images. Renovate runs
   // from yo61/infrastructure's workflow, whose cron is the only schedule; do not add a
   // `schedule`.
   extends: ["config:recommended", "customManagers:githubActionsVersions"],
-  enabledManagers: ["github-actions", "custom.regex"],
+  enabledManagers: ["github-actions", "mise", "custom.regex"],
 
   // Policy shared by every repository Renovate updates; keep the copies alike.
   semanticCommits: "enabled",
